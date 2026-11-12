@@ -1,198 +1,190 @@
-## What does "Abstraction" mean?
----------------------------------
-Abstraction means hiding the complicated internal details and showing only what you need to use.
+# Object-Oriented Programming Principles
 
-Think about a car 🚗.
+## Abstraction
 
-When you drive a car, you use:
+Abstraction means hiding complicated internal details and showing only what you
+need to use.
 
-Steering wheel → to steer
-Accelerator → to increase speed
-Brake → to stop
+Think about a car 🚗. When you drive a car, you use the steering wheel to steer,
+the accelerator to increase speed, and the brake to stop. You do not need to
+know how the engine burns fuel, how the transmission works, or how the braking
+mechanism works internally. Those details are hidden, and you only see the
+essential features you need.
 
-You don't need to know:
+```python
+from abc import ABC, abstractmethod
 
-How the engine burns fuel
-How the transmission works
-How the fuel injection system works
-How the braking mechanism works internally
-
-Those complicated details are hidden from you.
-
-You only see the essential features you need.
-
-That's abstraction.
-
-
-Abstraction hides complex details and exposes only essential features.
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-from abc import ABC,abstractmethod
 
 class Animal(ABC):
-    def __init__(self,name):
-        self.animal = name
+    def __init__(self, name):
+        self.name = name
+
     @abstractmethod
     def sound(self):
         pass
 
+
 class Dog(Animal):
-    def __init__(self,name='dog'):
+    def __init__(self, name="dog"):
         super().__init__(name)
 
     def sound(self):
-        return "bark..bark"
+        return "Bark, bark"
+
 
 class Cat(Animal):
-    def __init__(self,name='cat'):
+    def __init__(self, name="cat"):
         super().__init__(name)
 
     def sound(self):
-        return "meow..meow"
-
-cobj = Cat()
-print(cobj.sound())
-
-dobj = Dog()
-
-print(dobj.sound())
+        return "Meow, meow"
 
 
+cat = Cat()
+print(cat.sound())
 
+dog = Dog()
+print(dog.sound())
+```
 
+Abstraction hides complex details and exposes only essential features.
 
+## Encapsulation
 
-========================================================================================================================================================================================================================================================================================================================================================================================
+Encapsulation means keeping data and the code that works with that data
+together inside a class, and controlling how outside code can access or change
+that data.
 
+Think about an ATM 🏧. You have a bank balance, but you cannot directly change
+the bank's internal system. Instead, you use controlled operations to deposit
+money, withdraw money, or check your balance.
 
-
-
-
-## What does "Encapsulation" mean?
-
-Encapsulation means keeping data and the code that works with that data together inside a class, and controlling how outside code can access or change that data.
-
-Think about an ATM 🏧.
-
-You have a bank balance, but you cannot directly walk into the bank's internal system and change it:
-
-Balance = ₹50,000
-
-Instead, you use controlled operations:
-
-Deposit money
-Withdraw money
-Check balance
-
-The internal data is protected.
-
+```python
 class BankAccount:
     def __init__(self):
         self.__balance = 0
 
-    def set_balance(self,amount):
-        self.__balance +=amount
+    def set_balance(self, amount):
+        self.__balance += amount
+
     def get_balance(self):
         return self.__balance
-ba = BankAccount()
-ba.set_balance(50000)
-print(ba.get_balance())
 
 
+account = BankAccount()
+account.set_balance(50_000)
+print(account.get_balance())
+```
 
-========================================================================================================================================================================================================================================================================================================================================================================================
-Polymorphism allows using the same method name with different implementations.
+## Polymorphism
 
-Method Overriding
+Polymorphism allows the same method name to have different implementations.
 
-# 1
+### Method overriding
+
+```python
 class Animal:
     def sound(self):
         return "Some sound"
+
+
 class Dog(Animal):
-    def sound(self):  # Overriding parent method
+    def sound(self):
         return "Bark"
+
 
 class Cat(Animal):
     def sound(self):
         return "Meow"
+
+
 animals = [Dog(), Cat()]
 for animal in animals:
     print(animal.sound())
+```
 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+### Method overloading (not native to Python)
 
-Method Overloading (Not Native in Python)
-Python does not support method overloading, but we can achieve it using default arguments.
+Python does not support method overloading in the same way as some other
+languages. A common alternative is to use default arguments.
 
-
+```python
 class Math:
-    def add(self, a, b, c=0):  # Overloading using default argument
+    def add(self, a, b, c=0):
         return a + b + c
+
+
 math_obj = Math()
-print(math_obj.add(2, 3))      # Output: 5
-print(math_obj.add(2, 3, 4))   # Output: 9
+print(math_obj.add(2, 3))  # Output: 5
+print(math_obj.add(2, 3, 4))  # Output: 9
+```
 
- ========================================================================================================================================================================================================================================================================================================================================================================================​
+## Inheritance
 
+Inheritance allows one class to reuse properties and methods from another
+class.
 
-Inheriting the properties from one class to another class.
+### Single inheritance
 
-single Inheritance :
---------------------
+```python
 class Parent:
     def show(self):
-        print("This is Parent class")
+        print("This is the parent class")
 
-class Child(Parent):  # Inheriting Parent class
+
+class Child(Parent):
     def display(self):
-        print("This is Child class")
+        print("This is the child class")
+
 
 obj = Child()
-obj.show()    # Output: This is Parent class
-obj.display() # Output: This is Child class
+obj.show()  # Output: This is the parent class
+obj.display()  # Output: This is the child class
+```
 
+### Multiple inheritance
 
-Multiple Inheritance :
------------------------
-
+```python
 class A:
-    def method_A(self):
+    def method_a(self):
         print("Class A method")
 
+
 class B:
-    def method_B(self):
+    def method_b(self):
         print("Class B method")
 
-class C(A, B):  # Inheriting both A and B
-    def method_C(self):
+
+class C(A, B):
+    def method_c(self):
         print("Class C method")
 
+
 obj = C()
-obj.method_A()  # Output: Class A method
-obj.method_B()  # Output: Class B method
+obj.method_a()  # Output: Class A method
+obj.method_b()  # Output: Class B method
+```
 
+### Multilevel inheritance
 
-multilevel Inheritance:
------------------------
-
+```python
 class Grandparent:
     def grandparent_method(self):
         print("Grandparent method")
+
 
 class Parent(Grandparent):
     def parent_method(self):
         print("Parent method")
 
+
 class Child(Parent):
     def child_method(self):
         print("Child method")
 
+
 obj = Child()
 obj.grandparent_method()  # Output: Grandparent method
-obj.parent_method()       # Output: Parent method
-obj.child_method()    
-
-
-
-
+obj.parent_method()  # Output: Parent method
+obj.child_method()  # Output: Child method
+```
