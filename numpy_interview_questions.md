@@ -1,18 +1,26 @@
-Of course! ðŸ˜Š Iâ€™ll help you prepare for your **NumPy interview at Zenpact/Genpact** with important interview questions, simple answers, and Python coding examples.
-
-Since you are preparing for an AI/GenAI Engineer role, I recommend focusing on NumPy fundamentals, array manipulation, mathematical operations, and practical coding questions.
-
 # NumPy Interview Questions and Answers
 
-## 1. NumPy fundamentals
+Prepare for a NumPy interview with concise explanations, examples, outputs, and coding questions.
 
-**1. What is NumPy?**
+## Contents
+
+- [1. NumPy Fundamentals](#1-numpy-fundamentals)
+- [2. NumPy Array Manipulation](#2-numpy-array-manipulation)
+- [3. NumPy Mathematical and Statistical Operations](#3-numpy-mathematical-and-statistical-operations)
+- [4. Important NumPy Coding Interview Programs](#4-important-numpy-coding-interview-programs)
+- [5. Advanced NumPy Questions](#5-advanced-numpy-questions)
+- [6. Practical Interview Preparation Priority](#6-practical-interview-preparation-priority)
+- [7. NumPy Mock Interview](#7-numpy-mock-interview)
+
+## 1. NumPy Fundamentals
+
+#### 1. What is NumPy?
 
 NumPy stands for Numerical Python. It is a Python library used for numerical computations, mathematical operations, and working with multidimensional arrays.
 
 It is faster than Python lists because it uses optimized, homogeneous data structures.
 
-**2. What is an ndarray in NumPy?**
+#### 2. What is an ndarray in NumPy?
 
 An ndarray is an N-dimensional array used to store elements of the same data type.
 
@@ -29,12 +37,12 @@ print(type(arr))
 
 Output:
 
-```python
+```text
 [10 20 30 40]
 <class 'numpy.ndarray'>
 ```
 
-**3. What is the difference between a Python list and a NumPy array?**
+#### 3. What is the difference between a Python list and a NumPy array?
 
 | Python List                                   | NumPy Array                                     |
 | --------------------------------------------- | ----------------------------------------------- |
@@ -43,7 +51,7 @@ Output:
 | Does not support direct vectorized operations | Supports vectorized operations                  |
 | Uses more memory for numerical data           | Generally memory efficient                      |
 
-**4. How do you create a NumPy array?**
+#### 4. How do you create a NumPy array?
 
 ```python
 import numpy as np
@@ -55,7 +63,7 @@ print(a)
 print(b)
 ```
 
-**5. What are the different ways to create NumPy arrays?**
+#### 5. What are the different ways to create NumPy arrays?
 
 ```python
 import numpy as np
@@ -69,7 +77,7 @@ np.linspace(1, 10, 5)
 np.eye(3)
 ```
 
-**6. What is the difference between arange() and linspace()?**
+#### 6. What is the difference between arange() and linspace()?
 
 - `arange()` generates values using a specified step size.
 - `linspace()` generates a specified number of equally spaced values.
@@ -82,7 +90,7 @@ np.linspace(1, 10, 5)
 # [1.   3.25 5.5  7.75 10.]
 ```
 
-**7. What are the important attributes of a NumPy array?**
+#### 7. What are the important attributes of a NumPy array?
 
 ```python
 arr = np.array([[1, 2, 3], [4, 5, 6]])
@@ -94,13 +102,13 @@ print(arr.dtype)   # Data type
 print(arr.itemsize) # Size of each element in bytes
 ```
 
-**8. What is the difference between shape, size and ndim?**
+#### 8. What is the difference between shape, size and ndim?
 
 - `shape`: Returns the number of rows and columns.
 - `size`: Returns the total number of elements.
 - `ndim`: Returns the number of dimensions.
 
-**9. How do you check the data type of an array?**
+#### 9. How do you check the data type of an array?
 
 ```python
 arr = np.array([10, 20, 30])
@@ -108,7 +116,7 @@ arr = np.array([10, 20, 30])
 print(arr.dtype)
 ```
 
-**10. How do you convert the data type of a NumPy array?**
+#### 10. How do you convert the data type of a NumPy array?
 
 Using `astype()`.
 
@@ -120,9 +128,9 @@ new_arr = arr.astype(float)
 print(new_arr)
 ```
 
-## 2. NumPy array manipulation
+## 2. NumPy Array Manipulation
 
-**11. What is reshaping in NumPy?**
+#### 11. What is reshaping in NumPy?
 
 Reshaping changes the dimensions of an array without changing its data.
 
@@ -136,17 +144,17 @@ print(new_arr)
 
 Output:
 
-```python
+```text
 [[1 2 3]
  [4 5 6]]
 ```
 
-**12. What is the difference between reshape() and resize()?**
+#### 12. What is the difference between reshape() and resize()?
 
 - `reshape()` returns an array with a new shape without changing the original array's shape.
 - `resize()` changes the shape of the array in place when used as an array method.
 
-**13. What is flatten() in NumPy?**
+#### 13. What is flatten() in NumPy?
 
 It converts a multidimensional array into a one-dimensional array and returns a copy.
 
@@ -158,16 +166,16 @@ print(arr.flatten())
 
 Output:
 
-```python
+```text
 [1 2 3 4]
 ```
 
-**14. What is the difference between flatten() and ravel()?**
+#### 14. What is the difference between flatten() and ravel()?
 
 - `flatten()` always returns a copy.
 - `ravel()` returns a view whenever possible; otherwise, it returns a copy.
 
-**15. How do you transpose a NumPy array?**
+#### 15. How do you transpose a NumPy array?
 
 Transpose converts rows into columns and columns into rows.
 
@@ -179,13 +187,13 @@ print(arr.T)
 
 Output:
 
-```python
+```text
 [[1 4]
  [2 5]
  [3 6]]
 ```
 
-**16. What is array slicing?**
+#### 16. What is array slicing?
 
 Array slicing is used to extract a specific portion of an array.
 
@@ -197,11 +205,11 @@ print(arr[1:4])
 
 Output:
 
-```python
+```text
 [20 30 40]
 ```
 
-**17. How do you access elements in a 2D array?**
+#### 17. How do you access elements in a 2D array?
 
 ```python
 arr = np.array([[10, 20, 30],
@@ -211,7 +219,7 @@ print(arr[0, 1])  # 20
 print(arr[1, 2])  # 60
 ```
 
-**18. How do you combine two NumPy arrays?**
+#### 18. How do you combine two NumPy arrays?
 
 Using `concatenate()`.
 
@@ -224,7 +232,7 @@ result = np.concatenate((a, b))
 print(result)
 ```
 
-**19. What is the difference between vstack() and hstack()?**
+#### 19. What is the difference between vstack() and hstack()?
 
 - `vstack()` combines arrays vertically (row-wise).
 - `hstack()` combines arrays horizontally (column-wise).
@@ -237,7 +245,7 @@ print(np.vstack((a, b)))
 print(np.hstack((a, b)))
 ```
 
-**20. What is broadcasting in NumPy?**
+#### 20. What is broadcasting in NumPy?
 
 Broadcasting allows NumPy to perform operations between arrays of different shapes when their dimensions are compatible.
 
@@ -249,13 +257,13 @@ print(arr + 5)
 
 Output:
 
-```python
+```text
 [15 25 35]
 ```
 
-## 3. NumPy mathematical and statistical operations
+## 3. NumPy Mathematical and Statistical Operations
 
-**21. How do you perform mathematical operations on NumPy arrays?**
+#### 21. How do you perform mathematical operations on NumPy arrays?
 
 ```python
 a = np.array([10, 20, 30])
@@ -267,7 +275,7 @@ print(a * b)
 print(a / b)
 ```
 
-**22. What is vectorization in NumPy?**
+#### 22. What is vectorization in NumPy?
 
 Vectorization means performing operations on entire arrays without writing explicit Python loops.
 
@@ -279,7 +287,7 @@ result = arr * 2
 print(result)
 ```
 
-**23. How do you calculate the mean, median and standard deviation?**
+#### 23. How do you calculate the mean, median and standard deviation?
 
 ```python
 arr = np.array([10, 20, 30, 40, 50])
@@ -289,7 +297,7 @@ print(np.median(arr))
 print(np.std(arr))
 ```
 
-**24. How do you find the minimum and maximum values?**
+#### 24. How do you find the minimum and maximum values?
 
 ```python
 arr = np.array([10, 50, 20, 80, 30])
@@ -298,7 +306,7 @@ print(np.min(arr))
 print(np.max(arr))
 ```
 
-**25. What is axis in NumPy?**
+#### 25. What is axis in NumPy?
 
 The axis parameter specifies the direction in which an operation is performed.
 
@@ -318,7 +326,7 @@ print(np.sum(arr, axis=1))
 # [60 150]
 ```
 
-**26. How do you find unique elements in an array?**
+#### 26. How do you find unique elements in an array?
 
 ```python
 arr = np.array([10, 20, 10, 30, 20, 40])
@@ -328,11 +336,11 @@ print(np.unique(arr))
 
 Output:
 
-```python
+```text
 [10 20 30 40]
 ```
 
-**27. How do you sort a NumPy array?**
+#### 27. How do you sort a NumPy array?
 
 ```python
 arr = np.array([40, 10, 30, 20])
@@ -340,7 +348,7 @@ arr = np.array([40, 10, 30, 20])
 print(np.sort(arr))
 ```
 
-**28. How do you find the index of the maximum and minimum values?**
+#### 28. How do you find the index of the maximum and minimum values?
 
 ```python
 arr = np.array([10, 50, 20, 80, 30])
@@ -351,12 +359,12 @@ print(np.argmin(arr))
 
 Output:
 
-```python
+```text
 3
 0
 ```
 
-**29. What is the difference between sum() and cumsum()?**
+#### 29. What is the difference between sum() and cumsum()?
 
 - `sum()` returns the total sum.
 - `cumsum()` returns the cumulative sum.
@@ -371,7 +379,7 @@ print(np.cumsum(arr))
 # [1 3 6 10]
 ```
 
-**30. How do you generate random numbers using NumPy?**
+#### 30. How do you generate random numbers using NumPy?
 
 ```python
 import numpy as np
@@ -381,11 +389,11 @@ print(np.random.randint(1, 100, size=5))
 print(np.random.randn(3))
 ```
 
-## 4. Important NumPy coding interview programs
+## 4. Important NumPy Coding Interview Programs
 
 These are particularly useful for practical coding rounds.
 
-**31. Find the second-largest element in a NumPy array.**
+#### 31. Find the second-largest element in a NumPy array.
 
 ```python
 import numpy as np
@@ -399,11 +407,11 @@ print(unique_arr[-2])
 
 Output:
 
-```python
+```text
 50
 ```
 
-**32. Find even and odd numbers in an array.**
+#### 32. Find even and odd numbers in an array.
 
 ```python
 arr = np.array([1, 2, 3, 4, 5, 6])
@@ -415,7 +423,7 @@ print("Even:", even)
 print("Odd:", odd)
 ```
 
-**33. Replace all negative numbers with zero.**
+#### 33. Replace all negative numbers with zero.
 
 ```python
 arr = np.array([10, -20, 30, -40, 50])
@@ -427,11 +435,11 @@ print(arr)
 
 Output:
 
-```python
+```text
 [10  0 30  0 50]
 ```
 
-**34. Find common elements between two arrays.**
+#### 34. Find common elements between two arrays.
 
 ```python
 a = np.array([1, 2, 3, 4])
@@ -442,11 +450,11 @@ print(np.intersect1d(a, b))
 
 Output:
 
-```python
+```text
 [3 4]
 ```
 
-**35. Find the elements that are greater than 25.**
+#### 35. Find the elements that are greater than 25.
 
 ```python
 arr = np.array([10, 20, 30, 40, 50])
@@ -458,11 +466,11 @@ print(result)
 
 Output:
 
-```python
+```text
 [30 40 50]
 ```
 
-**36. Reverse a NumPy array.**
+#### 36. Reverse a NumPy array.
 
 ```python
 arr = np.array([10, 20, 30, 40, 50])
@@ -470,7 +478,7 @@ arr = np.array([10, 20, 30, 40, 50])
 print(arr[::-1])
 ```
 
-**37. Find duplicate elements in a NumPy array.**
+#### 37. Find duplicate elements in a NumPy array.
 
 ```python
 arr = np.array([10, 20, 30, 20, 40, 10])
@@ -484,11 +492,11 @@ print(duplicates)
 
 Output:
 
-```python
+```text
 [10 20]
 ```
 
-**38. Multiply two matrices using NumPy.**
+#### 38. Multiply two matrices using NumPy.
 
 ```python
 a = np.array([[1, 2],
@@ -502,7 +510,7 @@ result = np.dot(a, b)
 print(result)
 ```
 
-**39. Find the diagonal elements of a matrix.**
+#### 39. Find the diagonal elements of a matrix.
 
 ```python
 arr = np.array([[1, 2, 3],
@@ -514,11 +522,11 @@ print(np.diag(arr))
 
 Output:
 
-```python
+```text
 [1 5 9]
 ```
 
-**40. Find the sum of each row and column in a matrix.**
+#### 40. Find the sum of each row and column in a matrix.
 
 ```python
 arr = np.array([[1, 2, 3],
@@ -529,7 +537,7 @@ print("Row sum:", np.sum(arr, axis=1))
 print("Column sum:", np.sum(arr, axis=0))
 ```
 
-## 5. Advanced NumPy questions
+## 5. Advanced NumPy Questions
 
 These questions can help you prepare for slightly more technical interview rounds.
 
@@ -558,17 +566,17 @@ print(result)
 
 Output:
 
-```python
+```text
 [0 0 1 1]
 ```
 
 ## 6. Practical Interview Preparation Priority
 
-I recommend preparing these topics in this order:
+Prepare these topics in the following order:
 
-**Priority 1 â€“ Must prepare**
+### Priority 1 — Must Prepare
 
-Very important
+**High priority**
 
 - Array creation and attributes
 - Array indexing and slicing
@@ -577,9 +585,10 @@ Very important
 - Axis 0 vs Axis 1
 - Mathematical and statistical functions
 
-  **Priority 2 â€“ Coding round**
+### Priority 2 — Coding Round
 
-  Important
+**Important**
+
 - Find second-largest element
 - Find duplicates
 - Filter even and odd numbers
@@ -587,20 +596,19 @@ Very important
 - Matrix multiplication
 - Find common elements
 
-  **Priority 3 â€“ Advanced**
+### Priority 3 — Advanced
 
-  Additional
+**Additional preparation**
+
 - Broadcasting rules
 - Vectorization
 - Views vs copies
 - Random number generation
 - Boolean and fancy indexing
 
-## 7. Let's practise a NumPy mock interview
+## 7. NumPy Mock Interview
 
-I can conduct an interview one question at a time. You answer, and I'll evaluate your answer, correct mistakes, and provide an interview-ready explanation.
-
-**Mock interview**
+Use this as a one-question practice prompt:
 
 Question 1 of 5
 
@@ -608,8 +616,6 @@ Fundamentals
 
 **What is NumPy, and why is it faster than Python lists?**
 
-Submit answerPreviousNext
+**My suggestion:** Practise questions 1–30, then complete coding questions 31–40. Focus on `axis`, broadcasting, slicing, reshaping, and vectorization.
 
-**My suggestion:** Start with questions 1â€“30 and practise coding questions 31â€“40. Understanding `axis`, broadcasting, slicing, reshaping, and vectorization is especially important for a NumPy interview.
-
-All the best for your interview! ðŸ˜Š
+Good luck with your interview!
